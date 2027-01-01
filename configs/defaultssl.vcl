@@ -223,6 +223,12 @@ sub vcl_backend_response {
 # DELIVER FUNCTION
 # ##########################################################
 sub vcl_deliver {
+  if (!resp.http.X-Content-Type-Options) {
+    set resp.http.X-Content-Type-Options = "nosniff";
+  }
+  if (!resp.http.Referrer-Policy) {
+    set resp.http.Referrer-Policy = "strict-origin-when-cross-origin";
+  }
   # IF THIS PAGE IS ALREADY CACHED THEN RETURN A 'HIT' TEXT 
   # IN THE HEADER (GREAT FOR DEBUGGING)
   # ##########################################################
